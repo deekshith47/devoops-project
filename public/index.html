@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f8">
+  <title>Parkwise | Smart Parking</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Parkwise home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span><strong>parkwise</strong><small>SMART PARKING</small></span>
+      </a>
+      <div class="side-caption">WORKSPACE</div>
+      <div class="side-item active"><span class="side-icon">▦</span> Parking overview</div>
+      <div class="sidebar-note">
+        <span class="note-icon">↗</span>
+        <div><strong>Quick and easy parking</strong><p>Find a free space, reserve it, and head straight to your slot.</p></div>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="live-indicator"><span></span> Demo system online</div>
+        <small>Smart Parking Management<br>Beginner DevOps project</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow">PARKING FACILITY · BENGALURU</div><h1>Parking overview</h1></div>
+        <div class="role-switch" aria-label="Demo role">
+          <button class="role-button active" data-role="user">Driver view</button>
+          <button class="role-button" data-role="admin">Admin view</button>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div><h2 id="greeting">Good day 👋</h2><p>Here’s the current parking lot status.</p></div>
+        <button class="refresh-button" id="refresh-button" type="button"><span>↻</span> Refresh</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Parking summary">
+        <article class="stat-card"><div class="stat-label">Available</div><div class="stat-bottom"><strong id="available-count">—</strong><span class="stat-icon green">✓</span></div><small>Ready to reserve</small></article>
+        <article class="stat-card"><div class="stat-label">Reserved</div><div class="stat-bottom"><strong id="reserved-count">—</strong><span class="stat-icon amber">⌖</span></div><small>Waiting for entry</small></article>
+        <article class="stat-card"><div class="stat-label">Parked</div><div class="stat-bottom"><strong id="occupied-count">—</strong><span class="stat-icon blue">▣</span></div><small>Currently in the lot</small></article>
+        <article class="stat-card total-card"><div class="stat-label">Total slots</div><div class="stat-bottom"><strong id="total-count">—</strong><span class="stat-icon purple">▦</span></div><small>Across this facility</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel slots-panel">
+          <div class="panel-heading">
+            <div><h3>Parking slots</h3><p>Select an available slot to make a booking.</p></div>
+            <div class="legend"><span><i class="dot available-dot"></i>Available</span><span><i class="dot reserved-dot"></i>Reserved</span><span><i class="dot occupied-dot"></i>Parked</span></div>
+          </div>
+          <div id="slot-grid" class="slot-grid" aria-live="polite"></div>
+          <div class="slot-key"><span>Entrance</span><span class="entrance-line"></span></div>
+        </article>
+
+        <aside class="panel action-panel" id="user-panel">
+          <div class="panel-heading"><div><h3>Book a parking slot</h3><p>Reserve a spot for your vehicle.</p></div><span class="panel-icon">＋</span></div>
+          <form id="booking-form">
+            <label for="selected-slot">Selected slot</label>
+            <div class="selected-slot" id="selected-slot">Choose an available slot</div>
+            <label for="vehicle-number">Vehicle number</label>
+            <input id="vehicle-number" name="vehicleNumber" placeholder="e.g. KA 03 AB 1234" maxlength="15" required autocomplete="off">
+            <small class="field-help">2–15 letters, numbers, spaces or hyphens</small>
+            <button class="primary-button" id="book-button" type="submit" disabled>Confirm booking <span>→</span></button>
+          </form>
+          <div class="panel-divider"></div>
+          <div class="subheading-row"><h4>Active bookings</h4><span id="my-booking-count" class="count-pill">0</span></div>
+          <div id="my-bookings" class="booking-list compact-list"></div>
+        </aside>
+
+        <article class="panel admin-panel" id="admin-panel" hidden>
+          <div class="panel-heading"><div><h3>Booking records</h3><p>Manage vehicle entry and exit for the facility.</p></div><span class="panel-icon">⌘</span></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>VEHICLE</th><th>SLOT</th><th>BOOKED</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="admin-bookings"></tbody></table>
+          </div>
+          <div id="empty-admin" class="empty-state" hidden>No bookings yet. New reservations will appear here.</div>
+        </article>
+      </section>
+
+      <footer>Parkwise demo · Booking and slot status are stored in MySQL.</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
